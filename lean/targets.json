@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-235628-99D0-CycleStarIrregularityStrength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k,n$ be natural numbers with $k\\ge 8$ and $n-k\\ge 1$. Let $CS_{k,n-k}$ be the graph on $n$ vertices obtained by attaching $n-k$ leaves to a single vertex of a cycle of length $k$.\n\nFor a graph $G$, a labeling with bound $K$ is a map $\\phi\\colon V(G)\\to\\{1,\\ldots,K\\}$, where $K$ is a positive integer. It is edge-irregular if the weights $\\phi(u)+\\phi(v)$ of distinct edges $\\{u,v\\}$ are pairwise distinct. The edge irregularity strength $\\operatorname{es}(G)$ is the least positive $K$ for which such a labeling exists.\n\nProve that for every such $k,n$,\n$$\n\\operatorname{es}(CS_{k,n-k})=\n\\begin{cases}\n\\left\\lceil\\dfrac{n+1}{2}\\right\\rceil & \\text{if}\\ k+1\\le n\\le 2k-4,\\\\\nn-k+2 & \\text{if}\\ n\\ge 2k-3.\n\\end{cases}\n$$",
+          "title": "Salma–Nagesh–Narahari Conjecture 3.1 on the edge irregularity strength of cycle-star graphs",
+          "value": "The conjecture asks whether the lower bound from the edge count and maximum degree is attained for every cycle length at least eight and every positive number of leaves."
+        },
+        "zh": {
+          "statement": "设 $k,n$ 为自然数，且 $k\\ge 8$、$n-k\\ge 1$。在一个长度为 $k$ 的环的同一顶点上接入 $n-k$ 个叶子，所得 $n$ 顶点图记为 $CS_{k,n-k}$。\n\n对图 $G$ 和正整数 $K$，取顶点标号 $\\phi\\colon V(G)\\to\\{1,\\ldots,K\\}$。若不同边 $\\{u,v\\}$ 的权重 $\\phi(u)+\\phi(v)$ 两两不同，则称该标号为边不规则标号。使这种标号存在的最小正整数 $K$ 称为 $G$ 的边不规则强度，记作 $\\operatorname{es}(G)$。\n\n证明对所有满足上述条件的 $k,n$，有\n$$\n\\operatorname{es}(CS_{k,n-k})=\n\\begin{cases}\n\\left\\lceil\\dfrac{n+1}{2}\\right\\rceil & k+1\\le n\\le 2k-4,\\\\\nn-k+2 & n\\ge 2k-3.\n\\end{cases}\n$$",
+          "title": "关于环星图边不规则强度的 Salma–Nagesh–Narahari 猜想 3.1",
+          "value": "该猜想询问当环长至少为 8、叶子个数为任意正整数时，由边数和最大度给出的下界是否总能达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Umme Salma",
+          "H. M. Nagesh",
+          "Narahari N."
+        ],
+        "locator": "Section 3, Conjecture 3.1, p. 12 (PDF p. 12).",
+        "path": "README.md",
+        "prior_credit": "Salma, Nagesh, and Narahari proved the cases with cycle lengths 3 through 7 and posed Conjecture 3.1 for all cycle lengths at least 8 with at least one leaf. Their Theorem 3.1 quotes the lower bound of Ahmad, Al-Mushayt, and Baca.\n\nSalma、Nagesh 与 Narahari 证明了环长为 3 至 7 的情形，并以猜想 3.1 提出环长至少为 8、至少有一个叶子的情形。原文定理 3.1 引用 Ahmad、Al-Mushayt 与 Baca 给出的下界。",
+        "revision": "22b29fec3f776cf6c59aefcc1b9ae2e5bdc3dc77",
+        "sha256": "487f43566d1b88cbd5a4e9496a567b98c289c4ada742b6c53cfe2a23d14f034a"
+      },
+      "state": "preparing",
+      "target_digest": "39b32745d7602121323203f8135d9cc82fe3fe5e02d71745a45b9a857adae89e"
+    }
+  }
 }

@@ -24,6 +24,30 @@
           "value": "该猜想询问当环长至少为 8、叶子个数为任意正整数时，由边数和最大度给出的下界是否总能达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimal cycle length k=8 allows n≥9. The first range includes n=k+1 and n=2k-4, and the second begins at n=2k-3. Both expressions give k-1 at their adjacent transition endpoints. The one-leaf case is included and no zero-leaf case is required.",
+        "correspondence": {
+          "conclusion": "The first implication asserts the exact strength (n+2)/2 in natural division when k+1≤n≤2k-4. The second asserts n-k+2 when n≥2k-3. The first value is exactly the source ceiling of (n+1)/2 and both values must be attained and minimal.",
+          "correspondence": "The frozen README gives a faithful English restatement of the paper and the received publication request supplies the equivalent Chinese form. Seven clauses anchor the domain, graph, label, edge distinctness, leastness and both ranges to literal README and Target substrings.",
+          "definitions": "Fin n carries vertex zero and indices one through n-1. SimpleGraph.fromRel implements all three source edge sets. Labels are natural-valued vertex functions restricted to the interval one through K, and injectivity of endpoint sums is imposed on distinct unordered edges. IsLeast expresses the exact minimum feasible positive bound.",
+          "hypotheses": "All natural k,n satisfying 8≤k and 1≤n-k are included. In this domain the natural subtraction agrees with the positive leaf count, and the constructed graph is connected, undirected and simple.",
+          "reviewer": "site-review-ydC-7I5zZCXvEc3pOzUkFFBeS-CIHHshdbkk0jx6JEo",
+          "scope": "The two mutually exclusive adjacent integer ranges cover all n≥k+1. This is the complete Conjecture 3.1, as opposed to a bound or specialization to a single cycle length. The source gives no additional concrete open conjecture in its conclusion.",
+          "source_statement": "Section 3, Conjecture 3.1, p. 12 states the piecewise exact edge irregularity strength for cycle-star graphs when k≥8 and n-k≥1. The definitions and displayed vertex and edge sets occur in Section 1, p. 2."
+        },
+        "dependencies": "The frozen target imports Mathlib.Combinatorics.SimpleGraph.Basic. The graph relation, labeling, weight and leastness definitions are local. The proof submission cites the fixed TrureTuring result directly, with identical definitional bodies after renaming. Admission and proof validation are pending the server and topic repository CI.",
+        "domains": "The vertex carrier is Fin n, where zero represents the common vertex. Parameters k,n and candidate bounds are natural numbers, with positivity of feasible label bounds enforced. The graph is simple, finite, undirected and connected by construction.",
+        "evidence": {
+          "audit_sha256": "370dd38afaf833162812a5e08024df9935d140febbabbf0d8a1da320355b6585",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b67e9c25c76b387c21bfdcde96ce2a58c3e37a1abef44f8f34f44020da86483"
+        },
+        "nonvacuity": "The guards have admissible pairs in both ranges for every k≥8, and the graph construction has both cycle and leaf edges. IsLeast requires an attained bound, including an explicit existential labeling, in addition to universal lower-bound comparison.",
+        "preparer": "site-publication-22b29fec3f776cf6c59aefcc1b9ae2e5bdc3dc77",
+        "reviewer": "site-review-ydC-7I5zZCXvEc3pOzUkFFBeS-CIHHshdbkk0jx6JEo",
+        "source_sha256": "487f43566d1b88cbd5a4e9496a567b98c289c4ada742b6c53cfe2a23d14f034a",
+        "target_digest": "39b32745d7602121323203f8135d9cc82fe3fe5e02d71745a45b9a857adae89e"
+      },
       "source": {
         "authors": [
           "Umme Salma",
@@ -36,7 +60,7 @@
         "revision": "22b29fec3f776cf6c59aefcc1b9ae2e5bdc3dc77",
         "sha256": "487f43566d1b88cbd5a4e9496a567b98c289c4ada742b6c53cfe2a23d14f034a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39b32745d7602121323203f8135d9cc82fe3fe5e02d71745a45b9a857adae89e"
     }
   }

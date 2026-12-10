@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k,n$ be natural numbers with $k\\ge 8$ and $n-k\\ge 1$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (k : ℕ) (n : ℕ), 8 ≤ k → 1 ≤ n - k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $CS_{k,n-k}$ be the graph on $n$ vertices obtained by attaching $n-k$ leaves to a single vertex of a cycle of length $k$.",
+      "id": "cycle-star-graph",
+      "lean_fragment": "def CycleStarIrregularityTarget.cycleStar (k n : ℕ) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel (fun a b : Fin n =>\n    (a.val = 0 ∧\n      ((1 ≤ b.val ∧ b.val ≤ n - k) ∨ b.val = n - k + 1 ∨ b.val = n - 1)) ∨\n    (n - k + 1 ≤ a.val ∧ a.val ≤ n - 2 ∧ b.val = a.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$, a labeling with bound $K$ is a map $\\phi\\colon V(G)\\to\\{1,\\ldots,K\\}$, where $K$ is a positive integer.",
+      "id": "positive-vertex-labeling",
+      "lean_fragment": "def CycleStarIrregularityTarget.IsKLabeling {V : Type} (K : ℕ) (φ : V → ℕ) : Prop :=\n  ∀ x : V, 1 ≤ φ x ∧ φ x ≤ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is edge-irregular if the weights $\\phi(u)+\\phi(v)$ of distinct edges $\\{u,v\\}$ are pairwise distinct.",
+      "id": "edge-weights-and-distinctness",
+      "lean_fragment": "def CycleStarIrregularityTarget.edgeWeight {V : Type} (φ : V → ℕ) (u v : V) : ℕ :=\n  φ u + φ v\n\n/-- Equal weights imply equality of unordered edges. -/\ndef CycleStarIrregularityTarget.IsEdgeIrregularLabeling {V : Type} (G : SimpleGraph V) (K : ℕ)\n    (φ : V → ℕ) : Prop :=\n  CycleStarIrregularityTarget.IsKLabeling K φ ∧\n    ∀ (u v x y : V), G.Adj u v → G.Adj x y →\n      CycleStarIrregularityTarget.edgeWeight φ u v = CycleStarIrregularityTarget.edgeWeight φ x y → s(u, v) = s(x, y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The edge irregularity strength $\\operatorname{es}(G)$ is the least positive $K$ for which such a labeling exists.",
+      "id": "least-feasible-bound",
+      "lean_fragment": "def CycleStarIrregularityTarget.IsEdgeIrregularityStrength {V : Type} (G : SimpleGraph V) (K : ℕ) : Prop :=\n  IsLeast {L : ℕ | 1 ≤ L ∧ ∃ φ : V → ℕ, CycleStarIrregularityTarget.IsEdgeIrregularLabeling G L φ} K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left\\lceil\\dfrac{n+1}{2}\\right\\rceil & \\text{if}\\ k+1\\le n\\le 2k-4,\\\\",
+      "id": "first-range",
+      "lean_fragment": "k + 1 ≤ n ∧ n ≤ 2 * k - 4 →\n        CycleStarIrregularityTarget.IsEdgeIrregularityStrength (CycleStarIrregularityTarget.cycleStar k n) ((n + 2) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-k+2 & \\text{if}\\ n\\ge 2k-3.",
+      "id": "second-range",
+      "lean_fragment": "2 * k - 3 ≤ n →\n        CycleStarIrregularityTarget.IsEdgeIrregularityStrength (CycleStarIrregularityTarget.cycleStar k n) (n - k + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22b29fec3f776cf6c59aefcc1b9ae2e5bdc3dc77",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target encodes both branches of the full conjecture on Fin n with exactly the source edge ranges, using vertex labels and unordered edge equality. The IsLeast predicate requires attainment and comparison against every feasible positive bound. The pinned TrureTuring declaration result proves the corresponding claim, whose definitions are identical after renaming.",
+      "credit": "Umme Salma, H. M. Nagesh and Narahari N. posed Conjecture 3.1 in arXiv:2405.12263v1, Section 3, p. 12, on 20 May 2024. Section 1, p. 2 credits Sedlar for the cycle-star graph and Ahmad et al. for the labeling concept. Theorem 3.1 quotes the lower bound of Ahmad, Al-Mushayt and Baca. The later formal proof is attributed to the pinned TrureTuring declaration.",
+      "motivation": "The paper studies edge irregularity strength for cycle-star graphs. Its Theorem 3.1 gives the general edge-count and maximum-degree lower bound. Theorems 3.2–3.6 determine the exact strengths for cycle lengths three through seven, and Conjecture 3.1 asks for attainment of the resulting sharp bound uniformly at every larger cycle length and positive leaf count.",
+      "statement": "Let $k,n$ be natural numbers with $k\\ge 8$ and $n-k\\ge 1$. Let $CS_{k,n-k}$ be the graph on $n$ vertices obtained by attaching $n-k$ leaves to a single vertex of a cycle of length $k$.\n\nFor a graph $G$, a labeling with bound $K$ is a map $\\phi\\colon V(G)\\to\\{1,\\ldots,K\\}$, where $K$ is a positive integer. It is edge-irregular if the weights $\\phi(u)+\\phi(v)$ of distinct edges $\\{u,v\\}$ are pairwise distinct. The edge irregularity strength $\\operatorname{es}(G)$ is the least positive $K$ for which such a labeling exists.\n\nProve that for every such $k,n$,\n$$\n\\operatorname{es}(CS_{k,n-k})=\n\\begin{cases}\n\\left\\lceil\\dfrac{n+1}{2}\\right\\rceil & \\text{if}\\ k+1\\le n\\le 2k-4,\\\\\nn-k+2 & \\text{if}\\ n\\ge 2k-3.\n\\end{cases}\n$$",
+      "title": "Salma–Nagesh–Narahari Conjecture 3.1 on the edge irregularity strength of cycle-star graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标使用 Fin n 上与原文一致的边集、顶点标号及无序边的相等关系，完整编码猜想的两个分段。IsLeast 同时要求标号界可达且不大于任何可行的正整数界。固定 TrureTuring 声明 result 证明了定义仅更名后的同一命题。",
+      "credit": "Umme Salma、H. M. Nagesh 与 Narahari N. 于 2024 年 5 月 20 日的 arXiv:2405.12263v1 第 3 节第 12 页提出猜想 3.1。第 1 节第 2 页注明环星图来自 Sedlar、边不规则标号来自 Ahmad 等人。定理 3.1 引用 Ahmad、Al-Mushayt 与 Baca 的下界。后续形式化解答归于固定提交的 TrureTuring 声明。",
+      "motivation": "原论文研究环星图的边不规则强度。定理 3.1 引用边数与最大度给出的下界，定理 3.2 至 3.6 求出环长为三至七时的精确值。猜想 3.1 要求对所有更大的环长和正数个叶子均达到相应的下界。",
+      "statement": "设 $k,n$ 为自然数，且 $k\\ge 8$、$n-k\\ge 1$。在一个长度为 $k$ 的环的同一顶点上接入 $n-k$ 个叶子，所得 $n$ 顶点图记为 $CS_{k,n-k}$。\n\n对图 $G$ 和正整数 $K$，取顶点标号 $\\phi\\colon V(G)\\to\\{1,\\ldots,K\\}$。若不同边 $\\{u,v\\}$ 的权重 $\\phi(u)+\\phi(v)$ 两两不同，则称该标号为边不规则标号。使这种标号存在的最小正整数 $K$ 称为 $G$ 的边不规则强度，记作 $\\operatorname{es}(G)$。\n\n证明对所有满足上述条件的 $k,n$，有\n$$\n\\operatorname{es}(CS_{k,n-k})=\n\\begin{cases}\n\\left\\lceil\\dfrac{n+1}{2}\\right\\rceil & k+1\\le n\\le 2k-4,\\\\\nn-k+2 & n\\ge 2k-3.\n\\end{cases}\n$$",
+      "title": "关于环星图边不规则强度的 Salma–Nagesh–Narahari 猜想 3.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-235628-99D0-CycleStarIrregularityStrength",
+  "review_scope": {
+    "boundary_cases": "The minimal cycle length k=8 allows n≥9. The first range includes n=k+1 and n=2k-4, and the second begins at n=2k-3. Both expressions give k-1 at their adjacent transition endpoints. The one-leaf case is included and no zero-leaf case is required.",
+    "correspondence": {
+      "conclusion": "The first implication asserts the exact strength (n+2)/2 in natural division when k+1≤n≤2k-4. The second asserts n-k+2 when n≥2k-3. The first value is exactly the source ceiling of (n+1)/2 and both values must be attained and minimal.",
+      "correspondence": "The frozen README gives a faithful English restatement of the paper and the received publication request supplies the equivalent Chinese form. Seven clauses anchor the domain, graph, label, edge distinctness, leastness and both ranges to literal README and Target substrings.",
+      "definitions": "Fin n carries vertex zero and indices one through n-1. SimpleGraph.fromRel implements all three source edge sets. Labels are natural-valued vertex functions restricted to the interval one through K, and injectivity of endpoint sums is imposed on distinct unordered edges. IsLeast expresses the exact minimum feasible positive bound.",
+      "hypotheses": "All natural k,n satisfying 8≤k and 1≤n-k are included. In this domain the natural subtraction agrees with the positive leaf count, and the constructed graph is connected, undirected and simple.",
+      "reviewer": "site-review-ydC-7I5zZCXvEc3pOzUkFFBeS-CIHHshdbkk0jx6JEo",
+      "scope": "The two mutually exclusive adjacent integer ranges cover all n≥k+1. This is the complete Conjecture 3.1, as opposed to a bound or specialization to a single cycle length. The source gives no additional concrete open conjecture in its conclusion.",
+      "source_statement": "Section 3, Conjecture 3.1, p. 12 states the piecewise exact edge irregularity strength for cycle-star graphs when k≥8 and n-k≥1. The definitions and displayed vertex and edge sets occur in Section 1, p. 2."
+    },
+    "dependencies": "The frozen target imports Mathlib.Combinatorics.SimpleGraph.Basic. The graph relation, labeling, weight and leastness definitions are local. The proof submission cites the fixed TrureTuring result directly, with identical definitional bodies after renaming. Admission and proof validation are pending the server and topic repository CI.",
+    "domains": "The vertex carrier is Fin n, where zero represents the common vertex. Parameters k,n and candidate bounds are natural numbers, with positivity of feasible label bounds enforced. The graph is simple, finite, undirected and connected by construction.",
+    "nonvacuity": "The guards have admissible pairs in both ranges for every k≥8, and the graph construction has both cycle and leaf edges. IsLeast requires an attained bound, including an explicit existential labeling, in addition to universal lower-bound comparison.",
+    "preparer": "site-publication-22b29fec3f776cf6c59aefcc1b9ae2e5bdc3dc77",
+    "reviewer": "site-review-ydC-7I5zZCXvEc3pOzUkFFBeS-CIHHshdbkk0jx6JEo",
+    "source_sha256": "487f43566d1b88cbd5a4e9496a567b98c289c4ada742b6c53cfe2a23d14f034a",
+    "target_digest": "39b32745d7602121323203f8135d9cc82fe3fe5e02d71745a45b9a857adae89e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Umme Salma",
+      "H. M. Nagesh",
+      "Narahari N."
+    ],
+    "locator": "Section 3, Conjecture 3.1, p. 12 (PDF p. 12).",
+    "path": "README.md",
+    "prior_credit": "Salma, Nagesh, and Narahari proved the cases with cycle lengths 3 through 7 and posed Conjecture 3.1 for all cycle lengths at least 8 with at least one leaf. Their Theorem 3.1 quotes the lower bound of Ahmad, Al-Mushayt, and Baca.\n\nSalma、Nagesh 与 Narahari 证明了环长为 3 至 7 的情形，并以猜想 3.1 提出环长至少为 8、至少有一个叶子的情形。原文定理 3.1 引用 Ahmad、Al-Mushayt 与 Baca 给出的下界。",
+    "revision": "22b29fec3f776cf6c59aefcc1b9ae2e5bdc3dc77",
+    "sha256": "487f43566d1b88cbd5a4e9496a567b98c289c4ada742b6c53cfe2a23d14f034a"
+  },
+  "source_digest": "487f43566d1b88cbd5a4e9496a567b98c289c4ada742b6c53cfe2a23d14f034a",
+  "sources": {
+    "README.md": {
+      "sha256": "487f43566d1b88cbd5a4e9496a567b98c289c4ada742b6c53cfe2a23d14f034a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\n\n/-- The source's vertex k-labeling; repeated vertex labels are allowed. -/\ndef CycleStarIrregularityTarget.IsKLabeling {V : Type} (K : ℕ) (φ : V → ℕ) : Prop :=\n  ∀ x : V, 1 ≤ φ x ∧ φ x ≤ K\n\n/-- The source's weight of the edge uv. -/\ndef CycleStarIrregularityTarget.edgeWeight {V : Type} (φ : V → ℕ) (u v : V) : ℕ :=\n  φ u + φ v\n\n/-- Equal weights imply equality of unordered edges. -/\ndef CycleStarIrregularityTarget.IsEdgeIrregularLabeling {V : Type} (G : SimpleGraph V) (K : ℕ)\n    (φ : V → ℕ) : Prop :=\n  CycleStarIrregularityTarget.IsKLabeling K φ ∧\n    ∀ (u v x y : V), G.Adj u v → G.Adj x y →\n      CycleStarIrregularityTarget.edgeWeight φ u v = CycleStarIrregularityTarget.edgeWeight φ x y → s(u, v) = s(x, y)\n\n/-- The literal assertion es(G) = K, including existence of a feasible labeling. -/\ndef CycleStarIrregularityTarget.IsEdgeIrregularityStrength {V : Type} (G : SimpleGraph V) (K : ℕ) : Prop :=\n  IsLeast {L : ℕ | 1 ≤ L ∧ ∃ φ : V → ℕ, CycleStarIrregularityTarget.IsEdgeIrregularLabeling G L φ} K\n\n/-- CS_{k,n-k}, with precisely the vertex indices and edge ranges of Section 1.\n`SimpleGraph.fromRel` makes the displayed edge relation undirected and loopless. -/\ndef CycleStarIrregularityTarget.cycleStar (k n : ℕ) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel (fun a b : Fin n =>\n    (a.val = 0 ∧\n      ((1 ≤ b.val ∧ b.val ≤ n - k) ∨ b.val = n - k + 1 ∨ b.val = n - 1)) ∨\n    (n - k + 1 ≤ a.val ∧ a.val ≤ n - 2 ∧ b.val = a.val + 1))\n\n/-- Conjecture 3.1, with both source ranges and every parameter quantified.\nFor natural n, (n + 2) / 2 is exactly ceil((n + 1) / 2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (n : ℕ), 8 ≤ k → 1 ≤ n - k →\n    ((k + 1 ≤ n ∧ n ≤ 2 * k - 4 →\n        CycleStarIrregularityTarget.IsEdgeIrregularityStrength (CycleStarIrregularityTarget.cycleStar k n) ((n + 2) / 2)) ∧\n      (2 * k - 3 ≤ n →\n        CycleStarIrregularityTarget.IsEdgeIrregularityStrength (CycleStarIrregularityTarget.cycleStar k n) (n - k + 2)))\n",
+    "state": "preparing",
+    "target_digest": "39b32745d7602121323203f8135d9cc82fe3fe5e02d71745a45b9a857adae89e"
+  },
+  "target_id": "proposition"
+}

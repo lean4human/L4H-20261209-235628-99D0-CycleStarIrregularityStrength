@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest permitted pair is k=8, n=9. All k=8 and n≥9 are included, together with every larger k and positive leaf count.",
+      "clause": "parameter-domain",
+      "conclusion": "Under both guards the target requires both conditional equalities wherever their respective n-range is satisfied.",
+      "definitions": "The integer n denotes total graph order and k denotes the cycle length. The difference n-k is the number of attached leaves.",
+      "dependencies": "Natural number order and subtraction suffice to express the guards. The sole imported module provides the Mathlib graph conventions.",
+      "hypotheses": "The guard 8 ≤ k is precisely k≥8. The natural subtraction guard 1 ≤ n-k holds exactly when n≥k+1, so truncation creates no additional cases.",
+      "nonvacuity": "For each permitted k, n=k+1 supplies an instance of the premises, and n=2k-3 supplies a second-range instance.",
+      "quantifiers": "Both k and n range over all natural numbers, and both required inequalities are universally guarded premises.",
+      "scope_and_credit": "Conjecture 3.1 in Section 3, p. 12 is by Salma, Nagesh and Narahari. The smaller cycle lengths in Theorems 3.2–3.6 are outside this claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=k+1 there is exactly one leaf and k distinct cycle vertices. The consecutive edge range remains valid for k=8 and all larger k.",
+      "clause": "cycle-star-graph",
+      "conclusion": "The symmetrized loopless relation gives precisely the simple undirected graph in Section 1, p. 2. It is connected, with n-k leaves at its common vertex.",
+      "definitions": "Zero represents v. Indices 1 through n-k are leaf neighbors of zero. Zero joins n-k+1 and n-1, while the consecutive indices from n-k+1 to n-1 form the remaining path of the k-cycle.",
+      "dependencies": "Mathlib SimpleGraph.fromRel symmetrizes the relation and excludes loops, matching the unordered edges specified in the frozen assumptions.",
+      "hypotheses": "The premises k≥8 and n≥k+1 ensure that the leaf range is nonempty and the cycle endpoints and internal vertices are distinct and within Fin n.",
+      "nonvacuity": "The displayed edge ranges define a concrete graph for every admissible pair. At k=8, n=9 one obtains an eight-cycle with one appended leaf.",
+      "quantifiers": "For every admissible k and n the carrier has n vertices and the relation ranges over all vertex pairs in Fin n.",
+      "scope_and_credit": "The graph family and its displayed vertex and edge sets are from Section 1, p. 2, which credits Sedlar for the cycle-star concept.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint one and upper endpoint K are both included. The admissible graphs have vertices, and a zero bound is excluded explicitly.",
+      "clause": "positive-vertex-labeling",
+      "conclusion": "A feasible labeling uses only allowed positive labels. Repeated labels are permitted, as required by the frozen assumptions and paper definition.",
+      "definitions": "The inequalities 1 ≤ φ x and φ x ≤ K express membership in the positive integer interval from one through K.",
+      "dependencies": "Functions and natural number inequalities give the labeling convention directly within the Mathlib simple graph setting.",
+      "hypotheses": "The strength predicate additionally restricts feasible bounds L to 1 ≤ L. Both the labeling and positivity requirements are present in the full target.",
+      "nonvacuity": "Positive bounded vertex functions exist, for example the constant function one when K is positive. Edge irregularity is then a further substantive constraint.",
+      "quantifiers": "The function φ assigns a natural number to each vertex, and its range restriction is checked for every vertex x.",
+      "scope_and_credit": "Section 1, p. 2 introduces the vertex labeling and credits Ahmad et al. for the edge irregular labeling concept. The conjecture authors remain separately credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two orientations of an edge represent the same Sym2 pair, so reversed endpoints cannot create an artificial distinct-edge requirement.",
+      "clause": "edge-weights-and-distinctness",
+      "conclusion": "If two edges have equal weights they must be the same unordered edge. Taking the contrapositive gives pairwise distinct weights on distinct edges.",
+      "definitions": "The weight is the sum φ u + φ v. Equality of s(u,v) and s(x,y) in Sym2 means equality of the unordered endpoint pairs.",
+      "dependencies": "The definitions rely on SimpleGraph adjacency, Sym2 unordered pairs, natural addition and equality. No extra vertex-injectivity premise is imposed.",
+      "hypotheses": "The adjacency premises require both pairs to be edges. IsKLabeling also imposes the bounded positive label convention.",
+      "nonvacuity": "Every admissible graph has cycle edges and at least one leaf edge, so the universal distinctness condition is substantive.",
+      "quantifiers": "Every ordered presentation u,v and x,y of two actual graph edges occurs in the quantified implication.",
+      "scope_and_credit": "The edge-weight formula and distinct-edge condition are stated in Section 1, p. 2 and the abstract of the cited paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate K is itself required to be positive and attained. Even an empty feasible set would fail the membership obligation.",
+      "clause": "least-feasible-bound",
+      "conclusion": "The asserted numerical value is both attainable by a feasible labeling and a lower bound on all feasible label bounds, establishing exact strength.",
+      "definitions": "IsLeast S K asserts membership of K in S and that K is below or equal to every element of S. Here S is the set of positive feasible labeling bounds.",
+      "dependencies": "The Mathlib IsLeast predicate expresses the extremal property directly, using the preceding labeling and edge-weight definitions.",
+      "hypotheses": "A feasible bound must be positive and admit an edge-irregular vertex labeling. The outer target assumes only the domain conditions on k and n.",
+      "nonvacuity": "The conclusion requires an actual labeling witness at the specified K in each range and comparison with every feasible L, so leastness cannot be satisfied vacuously.",
+      "quantifiers": "The feasible set ranges over every natural bound L and includes existential quantification over all vertex label functions φ at that L.",
+      "scope_and_credit": "The least feasible bound is the definition of es(G) in Section 1, p. 2. Theorem 3.1 credits Ahmad, Al-Mushayt and Baca for a general lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included: n=k+1 and n=2k-4. At the latter n, the ceiling is k-1, and the next integer begins the other range.",
+      "clause": "first-range",
+      "conclusion": "The least positive feasible bound equals the ceiling of (n+1)/2. IsLeast includes feasibility at that ceiling and minimality.",
+      "definitions": "Natural division (n+2)/2 is floor((n+2)/2), which equals ceil((n+1)/2) for both even and odd natural n.",
+      "dependencies": "The graph and labeling predicates are those audited above. Natural division represents the rational ceiling exactly without a new hypothesis.",
+      "hypotheses": "The outer premises are k≥8 and n-k≥1, with the additional interval guard k+1≤n≤2k-4 matching the source exactly.",
+      "nonvacuity": "For every k≥8 the interval is nonempty because k+1≤2k-4. For k=8, n=9 through 12 are included.",
+      "quantifiers": "For every k and n satisfying the domain guards, this implication covers every n in the first inclusive interval.",
+      "scope_and_credit": "This is the first case of the displayed Conjecture 3.1 on p. 12. The upstream result covers this entire interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included n is 2k-3 and it gives k-1. The first range ends at 2k-4, so the integer intervals are disjoint and exhaustive under n≥k+1.",
+      "clause": "second-range",
+      "conclusion": "The exact strength is n-k+2, expressed as leastness in the same set of feasible positive bounds, with both attainment and comparison required.",
+      "definitions": "The expression n-k+2 is the number of leaves plus two, equal to the degree of the common cycle vertex.",
+      "dependencies": "The second conjunct uses the same definitions as the first, with only the natural-number bound expression and n-range changed.",
+      "hypotheses": "The lower range limit 2*k-3≤n is exact. Under k≥8 all subtractions in the displayed threshold and conclusion agree with integer arithmetic.",
+      "nonvacuity": "For each k≥8 the choice n=2k-3 satisfies this guard, and arbitrarily many leaves are allowed beyond that boundary.",
+      "quantifiers": "For every pair satisfying the main guards, this implication covers all natural n at or above 2k-3, without an upper bound.",
+      "scope_and_credit": "This is the second case of Salma, Nagesh and Narahari Conjecture 3.1 on p. 12. Together the two cases comprise the full conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b67e9c25c76b387c21bfdcde96ce2a58c3e37a1abef44f8f34f44020da86483",
+  "repository": "lean4human/L4H-20261209-235628-99D0-CycleStarIrregularityStrength",
+  "reviewer_operation": "site-review-ydC-7I5zZCXvEc3pOzUkFFBeS-CIHHshdbkk0jx6JEo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper text was read through its conclusion and references. Its abstract and Section 1 define the labeling and graph, Section 3 establishes the lower bound and cases k=3 through 7, and p. 12 gives Conjecture 3.1 in exactly two ranges. The frozen README restates those definitions, guards and both equalities. The seven clauses cover all mathematical obligations, including unordered-edge distinctness, feasibility and minimality. Section 4 mentions graph operations, products and powers only as broad research directions, without specifying another independent conjecture. The received Chinese and English statements and assumptions were checked against the frozen manuscript, Lean and the same-version KaTeX records.",
+  "source_digest": "487f43566d1b88cbd5a4e9496a567b98c289c4ada742b6c53cfe2a23d14f034a",
+  "target_id": "proposition"
+}
